@@ -1,6 +1,6 @@
-# Arquitectura Técnica — JaraTrip ERP
+# Arquitectura Técnica — OpenTrip ERP
 
-Este documento describe la arquitectura de software, las decisiones tecnológicas, el flujo de sincronización de datos y la organización estructural del sistema **JaraTrip ERP**.
+Este documento describe la arquitectura de software, las decisiones tecnológicas, el flujo de sincronización de datos y la organización estructural del sistema **OpenTrip ERP**.
 
 ---
 
@@ -18,7 +18,7 @@ El sistema está diseñado como una aplicación de escritorio cliente-servidor c
 | **Generación de Documentos** | `Jinja2` + `pdfkit` (`wkhtmltopdf`) + `qrcode` | Renderizado de plantillas HTML (`plantilla_recibo.html`) a recibos oficiales en PDF tamaño A5 con código QR de verificación. |
 | **Servicios Externos** | Google Drive API (`google-api-python-client`) | Autenticación OAuth2 (`credentials.json` / `token.json`) para subida automática y manual de respaldos JSON a la nube. |
 | **Mensajería Operativa** | Enlaces Profundos (`webbrowser` + `wa.me`) | Apertura directa de WhatsApp Web con mensajes prellenados para cobranza y seguimiento de viajes. |
-| **Empaquetado** | PyInstaller (`JaraTrip.spec` / `main.spec`) | Compilación de la aplicación y sus recursos (`assets/`, `wkhtmltopdf/`) en un ejecutable independiente para Windows. |
+| **Empaquetado** | PyInstaller (`OpenTrip.spec` / `main.spec`) | Compilación de la aplicación y sus recursos (`assets/`, `wkhtmltopdf/`) en un ejecutable independiente para Windows. |
 
 ---
 
@@ -62,7 +62,7 @@ Para ofrecer una interfaz fluida sin bloquear el hilo principal de `CustomTkinte
 El código fuente sigue una separación clara entre presentación (`vistas/`), lógica de negocio (`servicios/` y módulos raíz) y recursos estáticos (`assets/`):
 
 ```text
-JaraTrip_ERP/
+OpenTrip_ERP/
 │
 ├── main.py                      # Punto de entrada: ventana principal, barra lateral, RBAC y control de sesión única (session.lock)
 ├── splash.py                    # Pantalla de carga inicial durante el arranque del sistema
@@ -73,7 +73,7 @@ JaraTrip_ERP/
 │
 ├── base_datos.py                # Cliente de conexión a Supabase y configuración de credenciales de red
 ├── cache_manager.py             # Gestor de caché en memoria volátil e invalidación operativa
-├── utilidades.py                # Reglas de negocio transversales: Jarapoints, referidos, planes de pago, fechas y PDF
+├── utilidades.py                # Reglas de negocio transversales: Puntos de Lealtad, referidos, planes de pago, fechas y PDF
 ├── respaldos_manager.py         # Motor de exportación JSON local y sincronización con Google Drive API
 ├── crear_bd_completa.py         # Generador de esquema SQLite local y datos semilla para pruebas
 │
@@ -89,11 +89,11 @@ JaraTrip_ERP/
 │   ├── vista_reportes.py        # Generación de reportes ejecutivos y exportación de datos
 │   └── vista_configuracion.py   # Administración de asesores, operadoras, parámetros y respaldo manual
 │
-├── assets/                      # Recursos gráficos institucionales (LOGO.png, jaramillotravels.ico, palmito.png)
+├── assets/                      # Recursos gráficos institucionales (logo.png, opentrip_icon.ico, hero.png)
 ├── plantilla_recibo.html        # Plantilla HTML/CSS utilizada por Jinja2 + wkhtmltopdf para emitir recibos PDF
 │
 └── Scripts de Mantenimiento/    # Herramientas auxiliares de auditoría y sincronización
     ├── auditoria_saldos.py      # Verificación de integridad entre pagos registrados y saldos de habitaciones
-    ├── script_caducidad.py      # Proceso de vencimiento y degradación anual de niveles Jarapoints
+    ├── script_caducidad.py      # Proceso de vencimiento y degradación anual de niveles Puntos de Lealtad
     └── sincronizar_puntos.py    # Recálculo y alineación del historial de puntos de clientes
 ```

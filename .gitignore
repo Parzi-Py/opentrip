@@ -27,3 +27,5 @@ respaldo_*.json
 auditoria_*.csv
 recibos_pdf/
 exports/
+wkhtmltopdf/
+codigo de mantenimiento/*.txt

@@ -1,4 +1,4 @@
-# Modelo y Diccionario de Datos — JaraTrip ERP
+# Modelo y Diccionario de Datos — OpenTrip ERP
 
 Este documento especifica el esquema relacional en **Supabase (PostgreSQL)**, las cardinalidades entre entidades, el significado operativo de cada columna y estado, así como las funciones almacenadas (`RPC`) y políticas de seguridad a nivel de fila (`RLS`) que protegen la integridad financiera del sistema.
 
@@ -155,14 +155,14 @@ erDiagram
 ## 2. Diccionario de Tablas Críticas
 
 ### 2.1. `clientes` (Maestro de Clientes, Lealtad y Monedero)
-Almacena el perfil único de cada viajero, pagador o promotor, centralizando su balance de puntos (**Jarapoints**) y su monedero electrónico (**Saldo a Favor**).
+Almacena el perfil único de cada viajero, pagador o promotor, centralizando su balance de puntos (**Puntos de Lealtad**) y su monedero electrónico (**Saldo a Favor**).
 
 | Columna | Tipo | Restricciones | Descripción y Reglas de Negocio |
 | :--- | :--- | :--- | :--- |
 | `id` | `BIGINT` | `PK, IDENTITY` | Identificador único del cliente. |
 | `nombre` | `TEXT` | `NOT NULL` | Nombre completo del cliente (usado como clave de búsqueda y vinculación). |
 | `telefono` / `correo` | `TEXT` | Nullable | Medios de contacto principal para recibos y enlaces de WhatsApp Web. |
-| `puntos` | `INTEGER` | `DEFAULT 0` | Saldo actual de **Jarapoints** disponibles para canje (`>= 0`). |
+| `puntos` | `INTEGER` | `DEFAULT 0` | Saldo actual de **Puntos de Lealtad** disponibles para canje (`>= 0`). |
 | `puntos_historicos` | `INTEGER` | `DEFAULT 0` | Acumulado histórico de puntos ganados (nunca baja al canjear, solo por reversión o caducidad anual). |
 | `nivel_calculado` | `TEXT` | `DEFAULT 'Bronce'` | Nivel de lealtad derivado de `puntos_historicos`: `Bronce` (0–60), `Plata` (61–130), `Oro` (131–320), `Platino` (321–700), `Diamante` (>700). |
 | `saldo_favor` | `NUMERIC` | `DEFAULT 0.00` | Dinero disponible en monedero MXN (generado por comisiones de referidos o excedentes de descuento). |
@@ -237,7 +237,7 @@ Registra todos los movimientos financieros reales de entrada y salida de dinero.
 ### 2.5. Tablas de Soporte Operativo y Comercial
 
 * **`referidos_ledger` & `historial_saldo_favor`:** Libro contable de comisiones por recomendación. Calcula tramos móviles de 365 días no retroactivos (`2.0%` hasta $\$50\text{k}$, `2.75%` de $\$50\text{k}$ a $\$200\text{k}$, y `3.5%` $> \$200\text{k}$). En `historial_saldo_favor`, la columna `tipo` admite `'Credito'`, `'Debito'` y `'Reversion'`.
-* **`historial_puntos`:** Bitácora de movimientos de **Jarapoints** (`cantidad` positiva por reservas/bonos de 10 pts por referido; negativa por canjes o caducidad).
+* **`historial_puntos`:** Bitácora de movimientos de **Puntos de Lealtad** (`cantidad` positiva por reservas/bonos de 10 pts por referido; negativa por canjes o caducidad).
 * **`metas_asesores`:** Cuotas comerciales por asesor o globales (`nombre_asesor = 'Global'`) con desglose en `meta_individual`, `meta_grupal` y `meta_general` delimitadas por `fecha_inicio` y `fecha_fin`.
 * **`alarmas_personalizadas`:** Recordatorios operativos creados por asesores o administradores.
   * `tipo`: `'Pago'`, `'Salida'`, `'Cobro'`, `'Recordatorio'`.

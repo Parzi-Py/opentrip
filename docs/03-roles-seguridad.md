@@ -1,6 +1,6 @@
-# Matriz de Roles, Permisos y Auditoría — JaraTrip ERP
+# Matriz de Roles, Permisos y Auditoría — OpenTrip ERP
 
-Este documento establece el modelo de gobierno de datos, control de acceso basado en roles (**RBAC**) y mecanismos de auditoría financiera y operativa de **JaraTrip ERP**, garantizando el principio de mínimo privilegio (*Zero Trust*) sobre el flujo de efectivo, tarifas netas y carteras de clientes.
+Este documento establece el modelo de gobierno de datos, control de acceso basado en roles (**RBAC**) y mecanismos de auditoría financiera y operativa de **OpenTrip ERP**, garantizando el principio de mínimo privilegio (*Zero Trust*) sobre el flujo de efectivo, tarifas netas y carteras de clientes.
 
 ---
 
@@ -10,7 +10,7 @@ El motor de autenticación (`auth_manager.py` / `SessionManager`) gestiona la id
 
 1. **Asesor / Vendedor (`SessionManager.es_asesor()`):** Personal comercial encargado de prospección, cotización, registro de reservas, seguimiento pre/post-viaje y cobro de abonos de su propia cartera.
 2. **Supervisor / Coordinador Comercial:** Perfil intermedio de gestión operativa (configurable mediante políticas RLS / permisos de grupo) orientado al monitoreo de metas de equipo y autorizaciones acotadas.
-3. **Administrador (`SessionManager.es_admin()`):** Dirección y tesorería de la agencia (`Jaramillo Travels`). Posee visibilidad global, control total sobre egresos a operadoras mayoristas, tarifas netas, ajustes de monedero y depuración de registros.
+3. **Administrador (`SessionManager.es_admin()`):** Dirección y tesorería de la agencia (`OpenTrip ERP`). Posee visibilidad global, control total sobre egresos a operadoras mayoristas, tarifas netas, ajustes de monedero y depuración de registros.
 
 ---
 
@@ -32,7 +32,7 @@ La siguiente tabla define los permisos autorizados por módulo y acción crític
 | **Eliminar o cancelar movimiento (`pagos`)** | Solo propios sin bloqueo RLS | No | Sí (con confirmación) | `eliminar_pago_transaccional_rpc` + validación de propietario. |
 | **Eliminar reserva (`habitaciones`)** | Solo si `monto_abonado == 0` | Solo sin pagos | Sí (reversión atómica) | Bloqueado para asesores si `monto_pagos_activos > 0.009`. |
 | **Eliminar perfil de cliente (`clientes`)** | No | No | Sí (atómico) | Botón oculto y validación `SessionManager.es_admin()` en `eliminar_cliente`. |
-| **Ajustar puntos (`Jarapoints`)** | Sí (bonos/canjes manuales) | Sí | Sí | Registra movimiento obligatorio con motivo en `historial_puntos`. |
+| **Ajustar puntos (`Puntos de Lealtad`)** | Sí (bonos/canjes manuales) | Sí | Sí | Registra movimiento obligatorio con motivo en `historial_puntos`. |
 | **Crear / editar alarmas personalizadas** | Sí (propias) | Sí (equipo) | Sí (todas) | `ModalNuevaAlarma` fija `asesor` al vendedor en sesión. |
 | **Ver reportes financieros globales** | Solo propios (`Mis Cobros`) | Equipo | Todos (Ingresos/Egresos/Balance) | Join `!inner(asesor)` en `FinanzasService.listar_movimientos()`. |
 | **Ajustar metas comerciales** | Solo consulta / autoajuste | Equipo | Todos + Meta Global | Filtrado de `diccionario_asesores` en `VistaMetas`. |
@@ -53,7 +53,7 @@ El sistema no confía únicamente en ocultar botones en la interfaz gráfica; ap
 
 ## 4. Sistema de Auditoría, Bitácoras y Trazabilidad
 
-Dado que los ERPs de viajes están expuestos a cambios constantes (reprogramaciones de fechas, traspasos de titulares, abonos parciales y cancelaciones), **JaraTrip ERP** implementa un esquema distribuido de auditoría que registra tanto **quién ejecutó cada acción** como **el estado histórico exacto del dinero**.
+Dado que los ERPs de viajes están expuestos a cambios constantes (reprogramaciones de fechas, traspasos de titulares, abonos parciales y cancelaciones), **OpenTrip ERP** implementa un esquema distribuido de auditoría que registra tanto **quién ejecutó cada acción** como **el estado histórico exacto del dinero**.
 
 ### 4.1. Tablas y Campos de Auditoría en Base de Datos
 

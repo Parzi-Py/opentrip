@@ -1,6 +1,6 @@
-# Reglas de Negocio y Flujos Críticos — JaraTrip ERP
+# Reglas de Negocio y Flujos Críticos — OpenTrip ERP
 
-Este documento detalla la lógica financiera, las fórmulas matemáticas exactas, el ciclo de vida operativo, las validaciones de bloqueo y el tratamiento de excepciones que gobiernan el comportamiento interno de **JaraTrip ERP**.
+Este documento detalla la lógica financiera, las fórmulas matemáticas exactas, el ciclo de vida operativo, las validaciones de bloqueo y el tratamiento de excepciones que gobiernan el comportamiento interno de **OpenTrip ERP**.
 
 ---
 
@@ -49,7 +49,7 @@ Aplica en reservas individuales o cuando el referente no viaja en el grupo. Util
 * **Tramo 2 (Socio Oro — $\$50,000.01$ a $\$200,000$ acumulados en 365 días):** $2.75\%$
 * **Tramo 3 (Socio Platino — $> \$200,000$ acumulados en 365 días):** $3.50\%$
 
-### 1.4. Programa de Lealtad (`Jarapoints`)
+### 1.4. Programa de Lealtad (`Puntos de Lealtad`)
 * **Acumulación por Compra:** Al crear una reserva nueva se acredita $\lfloor \text{Costo Habitacion} / 1000 \rfloor$ puntos (1 punto por cada $\$1,000\text{ MXN}$).
 * **Bono Universal por Referido:** Cada habitación referida válida otorga **$+10\text{ puntos}$** al promotor (tanto en modalidad grupal como individual).
 * **Niveles Calculados (`puntos_historicos`):**

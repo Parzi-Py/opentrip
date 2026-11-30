@@ -65,6 +65,33 @@ La primera vez que se ejecuta la aplicación se crean automáticamente los sigui
 
 ---
 
+## Sistema de Puntos de Lealtad y Referidos
+
+OpenTrip ERP integra un motor automático de lealtad y comisiones por recomendación (sin autorreferidos):
+
+- **Puntos de Lealtad:**
+  - Acumula **1 punto por cada `$1,000` MXN** en costo de habitación y **`+10 puntos`** por cada habitación referida válida.
+  - Calcula automáticamente el nivel del cliente según su histórico: **Bronce** (`0–60`), **Plata** (`61–130`), **Oro** (`131–320`), **Platino** (`321–700`) y **Diamante** (`>700`).
+- **Motor de Referidos (2 modalidades):**
+  - **Descuento Interno Grupal (organizador que viaja):** Si el promotor también tiene habitación en el mismo grupo, recibe **15%** (`3–5` habs.), **50%** (`6–10` habs.), **75%** (`11–14` habs.) o **100%** (`≥15` habs.) sobre 1 adulto neto.
+  - **Monedero de Saldo a Favor (promotor externo / individual):** Acredita comisiones en dinero real por tramos móviles de 365 días (**2.00%** hasta `$50k`, **2.75%** de `$50k` a `$200k` y **3.50%** `>$200k`), utilizable en pagos con un tope máximo del **80%** por reserva.
+
+---
+
+## Manuales de Usuario
+
+Consulta las guías paso a paso en `docs/manuales/`:
+- [01 — Agregar un Grupo](docs/manuales/01-agregar-grupo.md)
+- [02 — Agregar una Habitación en Grupo](docs/manuales/02-agregar-habitacion-en-grupo.md)
+- [03 — Agregar un Cliente Nuevo](docs/manuales/03-agregar-cliente.md)
+- [04 — Agregar una Reserva Individual](docs/manuales/04-agregar-reserva-individual.md)
+- [05 — Conectar con Supabase o Servidor Web](docs/manuales/05-conectar-bd-supabase-servidor.md)
+- [06 — Crear y Usar Base de Datos Local (SQLite)](docs/manuales/06-crear-bd-local.md)
+- [07 — Respaldos Automáticos, Google Drive y Restauración](docs/manuales/07-respaldos-y-restauracion.md)
+- [08 — Sistema de Puntos de Lealtad y Referidos](docs/manuales/08-puntos-y-referidos.md)
+
+---
+
 ## Requisitos Opcionales
 
 - **Recibos PDF:** Requiere `wkhtmltopdf` instalado en el sistema (para convertir `plantilla_recibo.html` a PDF mediante `pdfkit`).

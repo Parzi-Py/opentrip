@@ -85,9 +85,12 @@ class Aplicacion(ctk.CTk):
         self.minsize(1100, 650)
         self.configure(fg_color=COLORES.get("main_bg", "#080E0B"))
         try:
-            ico_path = resource_path(os.path.join("assets", "app.ico"))
+            ico_path = resource_path(os.path.join("assets", "opentrip_icon.ico"))
+            if not os.path.exists(ico_path):
+                ico_path = resource_path(os.path.join("assets", "app.ico"))
             if os.path.exists(ico_path):
                 self.iconbitmap(ico_path)
+                self.after(250, lambda p=ico_path: self.iconbitmap(p) if self.winfo_exists() else None)
         except Exception:
             pass
 
