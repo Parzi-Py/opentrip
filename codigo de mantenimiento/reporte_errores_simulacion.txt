@@ -1,0 +1,24 @@
+==============================================================================
+REPORTE DE SIMULACIÓN Y ERRORES — OPENTRIP ERP
+==============================================================================
+Fecha de ejecución : 2026-11-30 14:03:46
+Duración total     : 3.02 s
+Pruebas totales    : 8
+Exitosas           : 8
+Con errores        : 0
+==============================================================================
+
+RESUMEN POR MÓDULO:
+------------------------------------------------------------------------------
+[OK   ] 1. Generación automática de tablas SQLite :: 14 tablas creadas y verificadas
+[OK   ] 2. Autenticación, RBAC y RPCs de usuarios :: Creación, login, token de sesión, cambio de clave y eliminación OK
+[OK   ] 3. Gestión de clientes y programa de lealtad :: Clientes creados (ID 2, 1) y puntos acreditados
+[OK   ] 4. Creación de operadoras, grupos, tarifas y habitaciones :: Grupo 1 y habitaciones (1, 2) creados
+[OK   ] 5. Flujo financiero, cascada, RBAC, reversión y recibo :: Cascada (ING-261130-001), RBAC, Reversión y Recibo HTML OK
+[OK   ] 6. Alarmas personalizadas, metas y borrado en cascada :: Alarmas, metas y borrado operativo en cascada OK
+[OK   ] 7. Respaldos JSON y carpeta Google Drive :: Respaldo JSON y creación automática de carpeta 'Respaldos OpenTrip' OK
+[OK   ] 8. Importación de vistas, paleta verde/amarillo y caché :: Todas las vistas, estilos verde/amarillo y CacheManager OK
+
+DETALLE DE ERRORES:
+------------------------------------------------------------------------------
+0 errores detectados. Todas las funcionalidades simuladas pasaron correctamente.

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.spec
+venv/
+.venv/
+
+# Local Databases, Secrets & Runtime State (NEVER COMMIT)
+.env
+config_conexion.json
+*.db
+*.sqlite
+*.sqlite3
+credentials.json
+token.json
+credenciales_iniciales.txt
+session.lock
+*.log
+ultimo_respaldo.txt
+respaldo_*.json
+auditoria_*.csv
+recibos_pdf/
+exports/
